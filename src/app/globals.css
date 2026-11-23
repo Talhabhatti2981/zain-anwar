@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #120d16;
+  color: #f7f3f9;
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-cinzel), Georgia, serif;
+}
+
+.font-body {
+  font-family: var(--font-jakarta), "Plus Jakarta Sans", sans-serif;
+}
+
+.font-tc {
+  font-family: var(--font-jetbrains), ui-monospace, monospace;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+.plum-card {
+  background: linear-gradient(155deg, rgba(34, 21, 40, 0.88), rgba(18, 13, 22, 0.94));
+  border: 1px solid rgba(232, 165, 152, 0.2);
+}
+
+.plum-card-hover:hover {
+  border-color: rgba(232, 165, 152, 0.68);
+  box-shadow: 0 14px 36px -12px rgba(255, 111, 97, 0.22);
+}
