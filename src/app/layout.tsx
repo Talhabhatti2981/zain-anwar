@@ -1,33 +1,18 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import { Cinzel, JetBrains_Mono, Plus_Jakarta_Sans } from "next/font/google";
+import localFont from "next/font/local";
 import "./globals.css";
 
-const cinzel = Cinzel({
-  subsets: ["latin"],
-  weight: ["600", "700", "900"],
-  variable: "--font-cinzel",
-  display: "swap",
-});
-
-const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-jakarta",
-  display: "swap",
-});
-
-const jetbrains = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "700"],
-  variable: "--font-jetbrains",
-  display: "swap",
-});
+const jakarta = localFont({ src: "./fonts/jakarta.woff2", weight: "300 700", variable: "--font-jakarta", display: "swap" });
+const jetbrains = localFont({ src: "./fonts/jetbrains.woff2", weight: "400 700", variable: "--font-jetbrains", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Zain Anwar — Video Editor, AI VFX & Colorist",
+  title: "Zain Anwar — Video Editor & Motion Designer",
   description:
-    "Portfolio of Zain Anwar. Commercial edits, neural AI visual synthesis, and film-grade DaVinci Resolve color.",
+    "Explore Zain Anwar’s video editing portfolio: brand films, visual stories and short edits. Discover color grading, motion and remote post-production services.",
+  openGraph: { title: "Zain Anwar — Video Editor & Visual Storyteller", description: "Five films. A considered approach to video editing, color and visual storytelling.", type: "website", locale: "en_US" },
+  twitter: { card: "summary", title: "Zain Anwar — Video Editing Portfolio", description: "Selected films, color grading and visual storytelling by Zain Anwar." },
+  robots: { index: true, follow: true },
   icons: {
     icon: [
       { url: "/logo.svg", type: "image/svg+xml" },
@@ -42,7 +27,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
       lang="en"
-      className={`${cinzel.variable} ${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>
